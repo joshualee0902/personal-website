@@ -210,6 +210,8 @@ section[id] { scroll-margin-top: var(--nav-h); }
   background: var(--surface); border: 1px solid var(--border); padding: 6px;
 }
 
+.card-logo-tight { padding: 2px; } /* wide logos (CDC) need the room to read at the same size as square ones */
+
 /* Experience */
 .exp-list { display: grid; gap: 1.25rem; }
 .exp-card { display: grid; grid-template-columns: 56px 1fr; gap: 1.25rem; align-items: start; }
@@ -295,6 +297,7 @@ section[id] { scroll-margin-top: var(--nav-h); }
   .card { padding: 1.25rem; }
   .exp-card { grid-template-columns: 44px 1fr; gap: 1rem; }
   .exp-card .card-logo { width: 44px; height: 44px; padding: 4px; }
+  .exp-card .card-logo-tight { padding: 1px; }
   .footer .container { flex-direction: column; }
 }
 @media (max-width: 600px) {
