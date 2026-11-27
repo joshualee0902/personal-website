@@ -23,6 +23,11 @@
   --accent-warm: #A85A1E;
   --on-accent: #FFFFFF;
 
+  /* Brand: GitHub */
+  --github: #24292F;
+  --github-hover: #32383F;
+  --github-rgb: 36, 41, 47;
+
   /* RGB variants */
   --bg-rgb: 251, 248, 243;
   --text-rgb: 27, 42, 65;
@@ -146,6 +151,8 @@ section[id] { scroll-margin-top: var(--nav-h); }
 .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(var(--accent-rgb), .22); }
 .btn-ghost { background: transparent; color: var(--text); border-color: var(--border-hover); }
 .btn-ghost:hover { border-color: var(--accent); color: var(--accent); background: var(--surface); transform: translateY(-1px); }
+.btn-github { background: var(--github); color: var(--on-accent); }
+.btn-github:hover { background: var(--github-hover); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(var(--github-rgb), .22); }
 .btn:active { transform: translateY(0) scale(.98); box-shadow: none; }
 .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
@@ -248,12 +255,11 @@ section[id] { scroll-margin-top: var(--nav-h); }
 .project-card p { font-size: .95rem; }
 .project-card .tags { margin-top: auto; padding-top: 1rem; }
 
-/* Contact / footer */
-.contact { text-align: center; padding-block: clamp(2.5rem, 5vw, 3.5rem); }
-.contact .section-lede { margin-inline: auto; }
-.contact .hero-actions { justify-content: center; }
-.footer { padding-block: 2rem; border-top: 1px solid var(--border); font-size: .875rem; color: var(--text-tertiary); }
-.footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; }
+/* Footer: © left, contact pills centered, domain right */
+.footer { padding-block: 1.75rem; border-top: 1px solid var(--border); font-size: .875rem; color: var(--text-tertiary); }
+.footer .container { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+.footer-domain { justify-self: end; }
 
 /* ---------- Motion (L1) ---------- */
 .reveal {
@@ -298,9 +304,7 @@ section[id] { scroll-margin-top: var(--nav-h); }
   .exp-card { grid-template-columns: 44px 1fr; gap: 1rem; }
   .exp-card .card-logo { width: 44px; height: 44px; padding: 4px; }
   .exp-card .card-logo-tight { padding: 1px; }
-  .footer .container { flex-direction: column; }
-}
-@media (max-width: 600px) {
-  /* Contact is one scroll away and the hero has an email button; keeps the nav on one line */
-  .nav-links li:has(a[href="#contact"]) { display: none; }
+  .footer .container { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .footer-links { order: -1; }
+  .footer-domain { justify-self: center; }
 }
