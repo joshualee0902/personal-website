@@ -317,7 +317,11 @@ section[id] { scroll-margin-top: var(--nav-h); }
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-media { order: -1; justify-self: start; width: 240px; }
+  .hero-media { order: -1; justify-self: center; width: 240px; }
+  /* stacked hero: center everything in it */
+  .hero-grid { text-align: center; }
+  .hero-pitch { margin-inline: auto; }
+  .hero-actions { justify-content: center; }
   .about-grid { grid-template-columns: 1fr; }
   .project-grid { grid-template-columns: repeat(2, 1fr); }
 }
