@@ -323,6 +323,8 @@ section[id] { scroll-margin-top: var(--nav-h); }
   .hero-pitch { margin-inline: auto; }
   .hero-actions { justify-content: center; }
   .about-grid { grid-template-columns: 1fr; }
+  /* stacked: center the education bullets */
+  .edu-card li { justify-content: center; text-align: center; }
   .project-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 600px) {
