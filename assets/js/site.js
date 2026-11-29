@@ -1,4 +1,4 @@
-// L1 motion: scroll reveal, nav border on scroll, active-section dot. Spec: DESIGN.md §7.
+// L1 motion: scroll reveal, nav border on scroll, active-section dot, hero photo/video toggle. Spec: DESIGN.md §7.
 (function () {
   var root = document.documentElement;
   root.classList.remove('no-js');
@@ -40,6 +40,46 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
+  }
+
+  // Hero media: photo (4s) -> Muse video (plays once) -> photo ...
+  var media = document.querySelector('.hero-media');
+  if (media) {
+    var slides = media.querySelectorAll('.slide');
+    var caps = media.querySelectorAll('.cap');
+    var dots = media.querySelectorAll('.toggle-opt');
+    var toggle = media.querySelector('.hero-toggle');
+    var video = media.querySelector('video');
+    var auto = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var PHOTO_MS = 4000;
+    var timer = null;
+
+    var show = function (i) {
+      clearTimeout(timer);
+      for (var k = 0; k < slides.length; k++) {
+        var on = k === i;
+        slides[k].classList.toggle('is-active', on);
+        caps[k].classList.toggle('is-active', on);
+        caps[k].setAttribute('aria-hidden', on ? 'false' : 'true');
+        dots[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      toggle.setAttribute('data-i', String(i));
+      if (i === 1) {
+        video.currentTime = 0;
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+        // fallback in case 'ended' never fires (e.g. autoplay blocked)
+        var ms = ((video.duration && isFinite(video.duration)) ? video.duration : 8) * 1000 + 600;
+        if (auto) timer = setTimeout(function () { show(0); }, ms);
+      } else {
+        video.pause();
+        if (auto) timer = setTimeout(function () { show(1); }, PHOTO_MS);
+      }
+    };
+
+    video.addEventListener('ended', function () { if (auto) show(0); });
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { show(i); }); });
+    show(0);
   }
 
   // Footer year
